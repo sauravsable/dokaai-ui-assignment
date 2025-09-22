@@ -1,12 +1,17 @@
 'use client';
 import React from 'react';
+import { Sidebar } from '@/cuteui/components/sidebar';
+import { Topbar } from '@/cuteui/components/topbar';
+import { ActionFlowTable } from '@/cuteui/components/actionflowtable';
 
-function ActionFlow() {
+export default function ActionFlow() {
   return (
-    <div className="p-6 flex flex-col gap-8">
-      <h1 className="text font-semibold text-text-secoondary">Lets generate action flow here</h1>
+    <div className="flex h-screen bg-white">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <Topbar />
+        <ActionFlowTable />
+      </div>
     </div>
   );
 }
-
-export default ActionFlow;

@@ -9,8 +9,8 @@ import GlobalToastProvider from '@/providers/toast-provider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Dokaair',
-  description: 'MUlti service platform ',
+  title: 'Dokaai',
+  description: 'Multi service platform ',
 };
 
 export default function RootLayout({
