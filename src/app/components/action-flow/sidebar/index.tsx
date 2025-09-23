@@ -1,4 +1,5 @@
-// Sidebar.tsx
+'use client';
+
 import { ReactNode } from 'react';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import BuildIcon from '@mui/icons-material/Build';
@@ -11,13 +12,16 @@ import TemplateIcon from '@mui/icons-material/Description';
 import PersonIcon from '@mui/icons-material/Person';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 
+// ------------------------
+// Nav item component
+// ------------------------
 interface NavItemProps {
   label: string;
   icon?: ReactNode;
   active?: boolean;
 }
 
-function NavItem({ label, active, icon }: NavItemProps) {
+function NavItem({ label, icon, active }: NavItemProps) {
   return (
     <div
       className={`flex items-center gap-2 px-3 py-3 rounded-md cursor-pointer text-base
@@ -33,7 +37,9 @@ function NavItem({ label, active, icon }: NavItemProps) {
   );
 }
 
-
+// ------------------------
+// Sidebar navigation config
+// ------------------------
 interface NavSection {
   title?: string;
   items: { key: string; label: string; icon?: ReactNode }[];
@@ -65,6 +71,9 @@ const navConfig: NavSection[] = [
   },
 ];
 
+// ------------------------
+// Sidebar component
+// ------------------------
 export const Sidebar = ({ activeKey = 'action-flow' }: { activeKey?: string }) => {
   return (
     <aside className="w-64 bg-[var(--background-paper)] border-r border-[var(--divider)] h-screen flex flex-col justify-between">
@@ -77,6 +86,7 @@ export const Sidebar = ({ activeKey = 'action-flow' }: { activeKey?: string }) =
           <span className="font-medium">Project name</span>
         </div>
 
+        {/* Navigation sections */}
         <nav className="px-2">
           {navConfig.map((section, idx) => (
             <div key={idx} className="mb-2">
